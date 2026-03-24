@@ -7,9 +7,8 @@ function formatPrice(price: number): string {
   return price.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
 }
 
-// TODO: Connect to cart.removeFromCart(item.id)
-function handleRemove(_itemId: string): void {
-  // no-op — waiting to be connected to the store
+function handleRemove(itemId: string): void {
+  cart.removeFromCart(itemId);
 }
 </script>
 
@@ -52,18 +51,15 @@ function handleRemove(_itemId: string): void {
                 <div class="cart-item-controls">
                   <div class="cart-item-quantity">
                     <label class="qty-label">Qty</label>
-                    <!--
-                      Quantity stepper — rendered but not wired to the store.
-                      TODO: Connect to cart.updateQuantity(item.id, newQty)
-                    -->
+                    <!-- Quantity stepper — wired to cart.updateQuantity -->
                     <InputNumber
                       :model-value="item.quantity"
                       :min="1"
                       :max="99"
-                      :disabled="true"
                       show-buttons
                       button-layout="horizontal"
                       :input-style="{ width: '3rem', textAlign: 'center' }"
+                      @update:model-value="(val: number) => cart.updateQuantity(item.id, val)"
                     />
                   </div>
 
